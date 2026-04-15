@@ -1,0 +1,46 @@
+<section class="achievements" id="achievements">
+  <div class="container">
+
+    <div class="achievements__layout">
+
+      <!-- Left: heading + decorative block -->
+      <div class="achievements__left reveal">
+        <p class="section-eyebrow">Recognition</p>
+        <h2 class="section-heading">
+          Awards &amp;<br><em>Achievements</em>
+        </h2>
+        <p class="achievements__intro">
+          Competing under pressure and delivering results — from 24-hour hackathons
+          to national engineering competitions and university datathons.
+        </p>
+
+        <!-- Decorative stat -->
+        <div class="achievements__callout">
+          <span class="achievements__callout-num">3</span>
+          <span class="achievements__callout-text">Competition<br>Placements</span>
+        </div>
+      </div>
+
+      <!-- Right: achievement cards -->
+      <div class="achievements__cards">
+        @for (item of achievements; track item.title; let i = $index) {
+          <div class="achievement-card reveal" [class]="'reveal-delay-' + (i + 1)"
+               [class.achievement-card--featured]="item.featured">
+
+            <div class="achievement-card__left">
+              <span class="achievement-card__badge">{{ item.badge }}</span>
+            </div>
+
+            <div class="achievement-card__content">
+              <span class="achievement-card__rank">{{ item.rank }}</span>
+              <h3 class="achievement-card__title">{{ item.title }}</h3>
+              <p class="achievement-card__desc">{{ item.description }}</p>
+            </div>
+
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</section>

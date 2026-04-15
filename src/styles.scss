@@ -1,1 +1,206 @@
-/* You can add global styles to this file, and also import other style files */
+/* ─── Rose & Slate Design System ─── */
+:root {
+  --rose-50:   #fff1f2;
+  --rose-100:  #ffe4e6;
+  --rose-200:  #fecdd3;
+  --rose-300:  #fda4af;
+  --rose-400:  #fb7185;
+  --rose-500:  #f43f5e;
+  --rose-600:  #e11d48;
+  --rose-700:  #be123c;
+  --rose-800:  #9f1239;
+
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Outfit', system-ui, sans-serif;
+
+  --nav-height:      72px;
+  --container-max:  1100px;
+  --radius-sm:        6px;
+  --radius-md:       12px;
+  --radius-lg:       20px;
+  --transition:      all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--slate-900);
+  background: #ffffff;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+img { max-width: 100%; display: block; }
+
+/* ─── Layout Utilities ─── */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+section { padding: 100px 0; }
+
+/* ─── Section Header Pattern ─── */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose-600);
+  margin-bottom: 14px;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1.5px;
+    background: var(--rose-600);
+    flex-shrink: 0;
+  }
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 54px);
+  font-weight: 600;
+  color: var(--slate-900);
+  line-height: 1.12;
+  margin-bottom: 52px;
+
+  em {
+    font-style: italic;
+    color: var(--rose-600);
+  }
+
+  span.light { font-weight: 300; }
+}
+
+/* ─── Shared Button Styles ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  white-space: nowrap;
+
+  &--primary {
+    background: var(--slate-900);
+    color: #fff;
+
+    &:hover {
+      background: var(--rose-600);
+      transform: translateY(-1px);
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: var(--slate-700);
+    border: 1.5px solid var(--slate-300);
+
+    &:hover {
+      border-color: var(--rose-600);
+      color: var(--rose-600);
+      transform: translateY(-1px);
+    }
+  }
+
+  &--rose {
+    background: var(--rose-600);
+    color: #fff;
+
+    &:hover {
+      background: var(--rose-700);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+/* ─── Skill / Tag Chip ─── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--rose-100);
+  color: var(--rose-700);
+  border: 1px solid var(--rose-200);
+  transition: var(--transition);
+
+  &--slate {
+    background: var(--slate-100);
+    color: var(--slate-700);
+    border-color: var(--slate-200);
+  }
+
+  &:hover {
+    background: var(--rose-200);
+    border-color: var(--rose-300);
+  }
+}
+
+/* ─── Scroll Reveal Animations ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@for $i from 1 through 8 {
+  .reveal-delay-#{$i} { transition-delay: #{$i * 0.1}s; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--slate-100); }
+::-webkit-scrollbar-thumb { background: var(--rose-300); border-radius: 2px; }
+
+/* ─── Selection ─── */
+::selection { background: var(--rose-100); color: var(--rose-700); }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  section { padding: 72px 0; }
+  .section-heading { margin-bottom: 36px; }
+}

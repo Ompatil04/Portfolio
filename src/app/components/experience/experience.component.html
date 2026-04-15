@@ -1,0 +1,58 @@
+<section class="experience" id="experience">
+  <div class="container">
+
+    <div class="reveal">
+      <p class="section-eyebrow">Work Experience</p>
+      <h2 class="section-heading">
+        Where I've<br><em>made an impact</em>
+      </h2>
+    </div>
+
+    <div class="experience__timeline">
+
+      @for (job of experiences; track job.company; let i = $index) {
+        <div class="experience__item reveal" [class]="'reveal-delay-' + (i + 1)">
+
+          <!-- Timeline node -->
+          <div class="experience__node">
+            <div class="experience__dot"></div>
+            @if (!job.current) {
+              <div class="experience__line"></div>
+            }
+          </div>
+
+          <!-- Content -->
+          <div class="experience__card">
+            <div class="experience__header">
+              <div class="experience__meta">
+                <h3 class="experience__role">{{ job.role }}</h3>
+                <div class="experience__company-row">
+                  <span class="experience__company">{{ job.company }}</span>
+                  <span class="experience__sep">·</span>
+                  <span class="experience__location">{{ job.location }}</span>
+                </div>
+              </div>
+              <span class="experience__period">{{ job.period }}</span>
+            </div>
+
+            <!-- Tech stack -->
+            <div class="experience__tech">
+              @for (tech of job.techStack; track tech) {
+                <span class="chip chip--slate">{{ tech }}</span>
+              }
+            </div>
+
+            <!-- Bullets -->
+            <ul class="experience__bullets">
+              @for (bullet of job.bullets; track bullet) {
+                <li class="experience__bullet">{{ bullet }}</li>
+              }
+            </ul>
+          </div>
+
+        </div>
+      }
+
+    </div>
+  </div>
+</section>

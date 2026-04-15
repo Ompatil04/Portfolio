@@ -1,0 +1,65 @@
+<section class="about" id="about">
+  <div class="container">
+
+    <div class="about__grid">
+
+      <!-- Left: Bio -->
+      <div class="about__bio reveal">
+        <p class="section-eyebrow">About Me</p>
+        <h2 class="section-heading">
+          Building things<br>
+          <em>people love</em> <span class="light">to use</span>
+        </h2>
+
+        <p class="about__text">
+          I'm a Software Engineer pursuing my <strong>M.S. in Computer Science</strong> at
+          Syracuse University (GPA 3.59), with a Bachelor's in Computer Engineering from
+          the University of Mumbai. I've spent over a year building production-grade
+          full-stack applications professionally.
+        </p>
+        <p class="about__text">
+          At <strong>Burns &amp; McDonnell</strong>, I owned end-to-end feature delivery —
+          from accessible React/TypeScript UIs to .NET Core APIs, OAuth 2.0 identity layers,
+          and CI/CD pipelines. I care deeply about code quality, user accessibility, and
+          shipping software that scales.
+        </p>
+        <p class="about__text">
+          Outside of work I've won <strong>1st Place</strong> at CuseHacks Datathon 2026,
+          built AI-powered platforms integrating LLMs, and competed in national hackathons.
+        </p>
+
+        <div class="about__education">
+          <div class="about__edu-item">
+            <span class="about__edu-icon">🎓</span>
+            <div>
+              <strong>Syracuse University</strong>
+              <span>M.S. Computer Science · Expected May 2026</span>
+            </div>
+          </div>
+          <div class="about__edu-item">
+            <span class="about__edu-icon">🏛️</span>
+            <div>
+              <strong>University of Mumbai</strong>
+              <span>B.E. Computer Engineering · 2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Skills -->
+      <div class="about__skills">
+        @for (group of skillGroups; track group.category; let i = $index) {
+          <div class="about__skill-group reveal" [class]="'reveal-delay-' + (i + 1)">
+            <h3 class="about__skill-title">{{ group.category }}</h3>
+            <div class="about__chips">
+              @for (skill of group.skills; track skill) {
+                <span class="chip">{{ skill }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</section>

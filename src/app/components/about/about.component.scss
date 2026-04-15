@@ -1,0 +1,104 @@
+.about {
+  background: var(--slate-50);
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+
+    @media (max-width: 860px) {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  &__bio {
+    .section-heading { margin-bottom: 28px; }
+  }
+
+  &__text {
+    font-size: 15px;
+    color: var(--slate-600);
+    line-height: 1.8;
+    margin-bottom: 16px;
+
+    strong { color: var(--slate-800); font-weight: 500; }
+
+    &:last-of-type { margin-bottom: 32px; }
+  }
+
+  &__education {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+  }
+
+  &__edu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    strong {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--slate-800);
+    }
+
+    span {
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+  }
+
+  &__edu-icon {
+    font-size: 18px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  /* ── Skills Panel ── */
+  &__skills {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__skill-group {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    transition: border-color 0.25s;
+
+    &:hover { border-color: var(--rose-200); }
+  }
+
+  &__skill-title {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose-600);
+    margin-bottom: 12px;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+}

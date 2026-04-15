@@ -1,0 +1,268 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--nav-height) + 40px);
+  padding-bottom: 80px;
+  overflow: hidden;
+
+  /* ── Dot-grid Background ── */
+  &__bg-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--slate-300) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.45;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  /* ── Rose Decorative Blob ── */
+  &__blob {
+    position: absolute;
+    top: -80px;
+    right: -120px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: var(--rose-50);
+    opacity: 0.8;
+    pointer-events: none;
+    animation: blob-drift 8s ease-in-out infinite alternate;
+  }
+
+  /* ── Inner layout ── */
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+    z-index: 1;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  /* ── Content ── */
+  &__content {
+    animation: hero-fade-in 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  &__eyebrow {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--slate-500);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  &__name {
+    font-family: var(--font-display);
+    font-size: clamp(68px, 9vw, 108px);
+    font-weight: 600;
+    color: var(--slate-900);
+    line-height: 0.95;
+    margin-bottom: 22px;
+    letter-spacing: -0.02em;
+
+    em {
+      font-style: italic;
+      color: var(--rose-600);
+      position: relative;
+      display: inline-block;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 2px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--rose-200);
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: underline-grow 0.8s 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+    }
+  }
+
+  &__role {
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--slate-600);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__role-sep {
+    color: var(--rose-400);
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  &__bio {
+    font-size: 15.5px;
+    color: var(--slate-600);
+    line-height: 1.75;
+    max-width: 540px;
+    margin-bottom: 36px;
+
+    strong { color: var(--slate-800); font-weight: 500; }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  &__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--slate-500);
+
+    svg { color: var(--rose-500); flex-shrink: 0; }
+  }
+
+  /* ── Stats Panel ── */
+  &__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: hero-fade-in 0.9s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+
+    @media (max-width: 900px) {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  &__stat-card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: var(--transition);
+
+    &:hover {
+      border-color: var(--rose-200);
+      box-shadow: 0 4px 20px rgba(225, 29, 72, 0.08);
+      transform: translateX(-4px);
+    }
+
+    @media (max-width: 900px) { flex: 1; min-width: 130px; }
+  }
+
+  &__stat-value {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--slate-900);
+    line-height: 1;
+  }
+
+  &__stat-label {
+    font-size: 12px;
+    color: var(--slate-500);
+    line-height: 1.4;
+    max-width: 140px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--rose-50);
+    border: 1px solid var(--rose-200);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    color: var(--rose-700);
+    font-weight: 500;
+    align-self: flex-start;
+
+    @media (max-width: 900px) { width: 100%; }
+  }
+
+  &__badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rose-500);
+    flex-shrink: 0;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  /* ── Scroll hint ── */
+  &__scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.45;
+    animation: hero-fade-in 1s 1.2s both;
+
+    span {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+  }
+
+  &__scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--slate-400), transparent);
+    animation: scroll-drop 1.6s 1.2s ease-in-out infinite;
+  }
+}
+
+/* ── Keyframes ── */
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes underline-grow {
+  to { transform: scaleX(1); }
+}
+
+@keyframes blob-drift {
+  from { transform: translate(0, 0) scale(1);    }
+  to   { transform: translate(-30px, 30px) scale(1.06); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  50%      { opacity: 0.5; transform: scale(1.25); }
+}
+
+@keyframes scroll-drop {
+  0%   { transform: scaleY(0); transform-origin: top;    opacity: 0; }
+  40%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+  80%  { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}

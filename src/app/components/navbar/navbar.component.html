@@ -1,0 +1,49 @@
+<header class="navbar" [class.navbar--scrolled]="scrolled()">
+  <div class="container navbar__inner">
+
+    <!-- Logo -->
+    <a href="#" class="navbar__logo" (click)="scrollTo('#hero', $event)">
+      <span class="navbar__logo-mark">OP</span>
+      <span class="navbar__logo-name">Om Patil</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="navbar__links" aria-label="Main navigation">
+      @for (link of navLinks; track link.href) {
+        <a class="navbar__link"
+           [href]="link.href"
+           (click)="scrollTo(link.href, $event)">
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <!-- CTA -->
+    <a class="btn btn--outline navbar__cta"
+       href="https://linkedin.com/in/ompatil04"
+       target="_blank" rel="noopener noreferrer">
+      LinkedIn ↗
+    </a>
+
+    <!-- Mobile Hamburger -->
+    <button class="navbar__hamburger" [class.is-open]="menuOpen()"
+            (click)="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="navbar__drawer" [class.is-open]="menuOpen()">
+    @for (link of navLinks; track link.href) {
+      <a class="navbar__drawer-link"
+         [href]="link.href"
+         (click)="scrollTo(link.href, $event)">
+        {{ link.label }}
+      </a>
+    }
+    <a class="btn btn--rose" style="margin-top:12px; width:100%; justify-content:center;"
+       href="https://linkedin.com/in/ompatil04" target="_blank" rel="noopener noreferrer">
+      LinkedIn ↗
+    </a>
+  </div>
+</header>

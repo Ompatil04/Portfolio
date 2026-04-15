@@ -1,0 +1,84 @@
+<section class="hero" id="hero" #heroSection>
+
+  <!-- Dot-grid background -->
+  <div class="hero__bg-dots" aria-hidden="true"></div>
+
+  <!-- Decorative rose blob -->
+  <div class="hero__blob" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+
+    <!-- Left: Text content -->
+    <div class="hero__content">
+      <p class="hero__eyebrow">Hi, I'm</p>
+
+      <h1 class="hero__name">
+        Om Nitin<br>
+        <em>Patil</em>
+      </h1>
+
+      <p class="hero__role">
+        Software Engineer
+        <span class="hero__role-sep">·</span>
+        Full-Stack Developer
+      </p>
+
+      <p class="hero__bio">
+        M.S. Computer Science at <strong>Syracuse University</strong>.
+        I build production-grade, accessible applications using
+        <strong>React</strong>, <strong>TypeScript</strong>, and <strong>.NET Core</strong> —
+        from identity-aware authorization systems to multi-agent AI platforms.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects" (click)="scrollToProjects($event)">
+          View Projects
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn btn--outline" href="#contact" (click)="scrollToContact($event)">
+          Get in Touch
+        </a>
+        <a class="btn btn--outline"
+           href="https://github.com/Ompatil04"
+           target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+
+      <!-- Location badge -->
+      <div class="hero__location">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Syracuse, NY
+      </div>
+    </div>
+
+    <!-- Right: Stats panel -->
+    <div class="hero__stats">
+      @for (stat of stats; track stat.label) {
+        <div class="hero__stat-card">
+          <span class="hero__stat-value">{{ stat.value }}</span>
+          <span class="hero__stat-label">{{ stat.label }}</span>
+        </div>
+      }
+
+      <!-- Currently studying badge -->
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        Available May 2026
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero__scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+
+</section>
